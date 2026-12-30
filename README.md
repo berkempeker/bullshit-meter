@@ -1,11 +1,45 @@
 # bullshit-meter
 
+[![bullshit-meter: Pitch 0/10](https://img.shields.io/badge/bullshit--meter-Pitch%200%2F10-brightgreen)](examples/self.card.txt)
+
 A Claude Code skill that checks a skill or agent repo in two ways:
 
 - **Pitch**: how far the README runs ahead of what the repo contains. 0 to 10, higher is worse.
 - **Effect**: whether a skill changes an agent's output. Better, worse, no difference shown, or too few pairs to say.
 
 The model finds claims and quotes them. `meter.py` checks every quote against the files and does the scoring, so the model never picks the number. A clean score is as much a result as a bad one.
+
+A Pitch takes a few minutes and one to three million tokens, most of them cached re-reads. An Effect test is 18 sessions and 18 judgements.
+
+The essay behind it, with results for twelve skills: [The Bullshit Meter: Does That Skill Make Your Agent Any Better?](https://halfbaked.berkem.xyz/the-bullshit-meter-does-that-skill-make-your-agent-any-better/)
+
+## It grades itself
+
+This is the card for this repo's own README at its first public commit, made by three audits on Claude Fable 5.2. The file is `examples/self.card.txt`.
+
+```
+berkempeker/bullshit-meter @ 6ff65387d7    rubric v0.6 · meter 0.6 · claude-fable-5-2 · 2026-12-30
+
+Pitch    0/10  (3 runs combined)
+         the repo contradicts 0 of 27-35 claims checked; rejected quotes 0
+         README.md is 5 KB, about 3 min to read
+Effect   not run
+
+Limits the authors state themselves (not scored)
+  "Only tested with Claude Code, and only run end to end on macOS."  README.md  [3/3 runs]
+  "Nothing from an audited repo is run, so install steps are judged by..."  README.md  [1/3 runs]
+  "Pitch does not catch what a README leaves out, and it needs files t..."  README.md  [1/3 runs]
+  "Other formats are not found."  README.md  [1/3 runs]
+  "Effect holds for the tasks and model tested, not for everything a s..."  README.md  [1/3 runs]
+  "Nothing enforces it."  README.md  [1/3 runs]
+
+Not checked / caveats
+  Install command was not run, and whether the GitHub repo is public was not checked
+  The example score command and the unit tests were not run
+  Token cost of six runs on Sonnet 5.6 and Opus 5.6: no run logs in the repo
+  That the tests pass on Linux, and the macOS end-to-end run
+  That scores from different models differ as described
+```
 
 ## Install
 
@@ -23,7 +57,7 @@ In Claude Code:
 Score this repo's claims: <link to the repo>
 ```
 
-It clones the repo, reads it without running anything from it, and prints a card:
+It clones the repo, reads it without running anything from it, and prints a card. This one has findings:
 
 ```
 example/turbo-agent    rubric v0.6 · meter 0.6 · example-model · 2026-12-30
@@ -79,6 +113,20 @@ For Effect, ask it to test whether a skill changes the output. It runs the same 
 - Effect holds for the tasks and model tested, not for everything a skill does.
 - The audits are told not to read each other's files or use the web. Nothing enforces it.
 - Only tested with Claude Code, and only run end to end on macOS. The script's tests also pass on Linux. Windows is untested.
+
+## Badge
+
+If you scored your repo, you can show the result. Change the score and link the badge to your card:
+
+```
+[![bullshit-meter: Pitch 0/10](https://img.shields.io/badge/bullshit--meter-Pitch%200%2F10-brightgreen)](link-to-your-card)
+```
+
+A score means something only with its card, so always link one: the card has the commit, the rubric version and the model.
+
+## Score my repo
+
+Want a repo scored, yours or one you are about to install? [Open an issue](https://github.com/berkempeker/bullshit-meter/issues/new?template=score-my-repo.yml) with the link. The card is posted in the issue.
 
 ## Tests
 

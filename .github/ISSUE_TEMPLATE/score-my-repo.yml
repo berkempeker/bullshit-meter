@@ -1,0 +1,34 @@
+name: Score my repo
+description: Ask for a Pitch card for a public skill or agent repo
+title: "Score: <owner>/<repo>"
+labels: ["score-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A Pitch compares what the README says with what the repo contains. The card is posted in this issue, so it is public and names the repo.
+  - type: input
+    id: repo
+    attributes:
+      label: Repo link
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Is it your repo?
+      options:
+        - "Yes, I maintain it"
+        - "No, I use it or am thinking of using it"
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: One skill in it to look at (optional)
+      description: For a repo with many skills, name the one you care about.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
