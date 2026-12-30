@@ -3,7 +3,7 @@
 A Claude Code skill that checks a skill or agent repo in two ways:
 
 - **Pitch**: how far the README runs ahead of what the repo contains. 0 to 10, higher is worse.
-- **Effect**: whether a skill changes an agent's output. Better, worse, or no difference shown.
+- **Effect**: whether a skill changes an agent's output. Better, worse, no difference shown, or too few pairs to say.
 
 The model finds claims and quotes them. `meter.py` checks every quote against the files and does the scoring, so the model never picks the number. A clean score is as much a result as a bad one.
 
@@ -72,7 +72,7 @@ For Effect, ask it to test whether a skill changes the output. It runs the same 
 
 ## Limits
 
-- Scores compare only when made the same way: same rubric version, same script version, same model, three runs. Every card prints all three. Treat Pitch differences under one point as noise. Scores from different models do not compare at all: one model can list several times as many claims as another and find problems the other does not, so compare a model's scores only with its own.
+- Scores compare only when made the same way: same rubric version, same script version, same model, three runs. Every card prints all four. Treat Pitch differences under one point as noise. Scores from different models do not compare at all: one model can list several times as many claims as another and find problems the other does not, so compare a model's scores only with its own.
 - Nothing from an audited repo is run, so install steps are judged by reading.
 - Pitch does not catch what a README leaves out, and it needs files to check claims against.
 - Pitch reads the README at the top of the repo: Markdown, reStructuredText, AsciiDoc, plain text or no extension. Other formats are not found. Long READMEs are cut on Markdown headings; other formats are cut on blank lines.
