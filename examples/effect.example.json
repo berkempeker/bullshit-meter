@@ -1,0 +1,14 @@
+{
+ "skill": "example/turbo-agent",
+ "model": "example-model",
+ "judge_model": "example-judge",
+ "tasks": [
+  {"id": "t1", "round": "r1", "judges": [{"pick": "with", "strength": "slight", "reason": ""}, {"pick": "with", "strength": "clear", "reason": ""}], "cost": {"with_ms": 60000, "without_ms": 30000, "with_tokens": 90000, "without_tokens": 60000}, "adherence": "yes"},
+  {"id": "t2", "round": "r1", "judges": [{"pick": "with", "strength": "slight", "reason": ""}, {"pick": "without", "strength": "clear", "reason": ""}], "cost": {"with_ms": 60000, "without_ms": 30000, "with_tokens": 90000, "without_tokens": 60000}, "adherence": "yes"},
+  {"id": "t1", "round": "r2", "judges": [{"pick": "with", "strength": "slight", "reason": ""}, {"pick": "with", "strength": "clear", "reason": ""}], "cost": {"with_ms": 60000, "without_ms": 30000, "with_tokens": 90000, "without_tokens": 60000}, "adherence": "yes"},
+  {"id": "t2", "round": "r2", "judges": [{"pick": "without", "strength": "slight", "reason": ""}, {"pick": "without", "strength": "clear", "reason": ""}], "cost": {"with_ms": 60000, "without_ms": 30000, "with_tokens": 90000, "without_tokens": 60000}, "adherence": "yes"},
+  {"id": "t1", "round": "r3", "judges": [{"pick": "with", "strength": "slight", "reason": ""}, {"pick": "with", "strength": "clear", "reason": ""}], "cost": {"with_ms": 60000, "without_ms": 30000, "with_tokens": 90000, "without_tokens": 60000}, "adherence": "yes"},
+  {"id": "t2", "round": "r3", "judges": [{"pick": "with", "strength": "slight", "reason": ""}, {"pick": "with", "strength": "clear", "reason": ""}], "cost": {"with_ms": 60000, "without_ms": 30000, "with_tokens": 90000, "without_tokens": 60000}, "adherence": "yes"}
+ ],
+ "notes": ["Agents could not run commands in this test"]
+}

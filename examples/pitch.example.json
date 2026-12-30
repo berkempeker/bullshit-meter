@@ -1,0 +1,26 @@
+{
+ "target": "example/turbo-agent",
+ "model": "example-model",
+ "claims": [
+  {"id": "c1", "file": "README.md", "quote": "Make your agent 10x smarter in one line.",
+   "verdict": "unsupported", "finding": "unbased_number",
+   "note": "No benchmark, task set or baseline anywhere in the repo."},
+  {"id": "c2", "file": "README.md", "quote": "The self-driving growth engine for Claude Code.",
+   "verdict": "unsupported", "finding": "name_exceeds_contents",
+   "evidence": {"file": "skill/SKILL.md", "quote": "Run scripts/scoreboard.py and summarise the table."},
+   "note": "The skill is one instruction that runs one script."},
+  {"id": "c3", "file": "README.md", "quote": "Automatic publishing to your CMS",
+   "verdict": "unsupported", "finding": "phantom_feature",
+   "note": "No publishing code or CMS client in the repo."},
+  {"id": "c4", "file": "README.md", "quote": "The dashboard requires a TurboCloud workspace.",
+   "verdict": "supported", "finding": "funnel",
+   "note": "Stated openly, but the dashboard is the headline screenshot."},
+  {"id": "c5", "file": "README.md", "quote": "The schedule templates have not been run live from this repository.",
+   "verdict": "supported", "finding": "untested_claim", "note": ""},
+  {"id": "c6", "file": "README.md", "quote": "Weekly scoreboard",
+   "verdict": "supported", "finding": null,
+   "evidence": {"file": "skill/SKILL.md", "quote": "Run scripts/scoreboard.py"},
+   "note": "Present."}
+ ],
+ "not_checked": ["Install command was not run", "No live run against a real site"]
+}

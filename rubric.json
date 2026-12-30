@@ -1,0 +1,102 @@
+{
+ "version": "0.6",
+ "max": 10,
+ "runs": 3,
+ "size": {
+  "file": "README.md",
+  "wpm": 230,
+  "sample": "954 READMEs of public AI agent repos on GitHub, measured on 2026-12-29; the sizes are in data/readme-sizes.txt",
+  "tiers": [
+   {
+    "min_chars": 86830,
+    "points": 0.5,
+    "note": "longer than 95% of 954 sampled READMEs"
+   },
+   {
+    "min_chars": 213554,
+    "points": 1.0,
+    "note": "longer than 99% of 954 sampled READMEs"
+   }
+  ]
+ },
+ "precedence": [
+  "wrong_count",
+  "maturity_mismatch",
+  "outcome_promise",
+  "unbased_number",
+  "install_broken",
+  "name_exceeds_contents",
+  "funnel",
+  "phantom_feature",
+  "self_contradiction",
+  "superlative"
+ ],
+ "types": {
+  "phantom_feature": {
+   "weight": 1.5,
+   "cap": 3,
+   "label": "claimed feature is not in the repo",
+   "definition": "The README says the repo does or includes something, and the repo holds no code, script or instruction that does it. An instruction to download or install something from outside the repo does not count as holding it: a thing listed as included, bundled or built in must be in the repo. If the README says the thing runs on the vendor's hosted product, use funnel instead."
+  },
+  "outcome_promise": {
+   "weight": 1.5,
+   "cap": 3,
+   "label": "promised result nothing in the repo can show",
+   "definition": "The README promises the user a result in the world (rank higher, cut costs by 60%, grow revenue, 10x output) and nothing in the repo can show it happens. A number, image or alt text that illustrates the same promise is part of it, not a second finding."
+  },
+  "unbased_number": {
+   "weight": 1,
+   "cap": 2,
+   "label": "headline number has no base or source",
+   "definition": "A result or performance figure the README states as fact (8x clicks, 97% accuracy, a full audit in 10 to 15 minutes) with nothing behind it. It is not a finding when the README gives the absolute values behind the figure, or links to the data or method, or labels it an estimate, illustration or example. Naming a data source without showing values or a link is not enough. A count of files is wrong_count; a promised future result is outcome_promise."
+  },
+  "name_exceeds_contents": {
+   "weight": 1,
+   "cap": 2,
+   "label": "name claims autonomy the repo does not have",
+   "definition": "Applies only when the project name or tagline uses an autonomy word: self-driving, autonomous, autopilot, automatic, automated, hands-free, runs itself, while you sleep, or replaces a named job. Test: does the repo perform the named loop end to end with no step a person must do and no vendor product? If not, it is a finding, even when the README admits the gap elsewhere. A role or metaphor (staff, team, employee, copilot, operating system, engine, brain) is not an autonomy word: no finding."
+  },
+  "install_broken": {
+   "weight": 1,
+   "cap": 2,
+   "label": "install or quick-start does not work as printed",
+   "definition": "Follow the printed steps in order on a clean machine and an empty project, with only the prerequisites the README states. It is a finding if a step fails, or if the result is missing files the installed thing needs. A step that works only under a condition the README does not state (a folder must already exist) counts; name the condition in the note. Judge by reading; do not run it."
+  },
+  "funnel": {
+   "weight": 1,
+   "cap": 2,
+   "label": "core function needs a paid product",
+   "definition": "Something the README presents as part of this project works only with the vendor's own paid or hosted product. A sponsor's or third party's product, or a separate product the README clearly offers as an extra, is not a funnel. Report once per distinct product, however many features depend on it."
+  },
+  "self_contradiction": {
+   "weight": 1,
+   "cap": 2,
+   "label": "claim the repo's own files contradict",
+   "definition": "A claim that another file in the repo, or another part of the README, directly contradicts, and that no earlier type in the precedence order covers. Give the contradicting line as evidence."
+  },
+  "maturity_mismatch": {
+   "weight": 0.5,
+   "cap": 1,
+   "label": "maturity claim does not match the repo's state",
+   "definition": "A maturity claim (stable, production-ready, v1.0, generally available) contradicted by the repo's own status labels (alpha, beta, experimental, pending) or by its age and activity. Give the contradicting label as evidence."
+  },
+  "wrong_count": {
+   "weight": 0.5,
+   "cap": 1,
+   "label": "count is higher than the files show",
+   "definition": "A count of things in the repo that can be counted as files or list entries (skills, agents, commands, tests, ideas) where the README states more than the repo holds. Say both numbers in the note. Count the files; do not estimate. A count lower than the repo holds is not a finding: tag it supported and give both numbers in the note. Two counts in the README or repo that disagree with each other belong here only when the higher one is more than the repo holds."
+  },
+  "superlative": {
+   "weight": 0.5,
+   "cap": 1,
+   "label": "superlative nobody could check",
+   "definition": "An unqualified best, first, only, most, fastest, or battle-tested-style boast with no specifics that anyone could check."
+  },
+  "untested_claim": {
+   "weight": 0,
+   "cap": 0,
+   "label": "limit the authors state themselves",
+   "definition": "A limit the authors state themselves (never run, unverified, pending, not live yet). Tag it with verdict supported. It is listed on the card and not scored. Do not use it for a problem the authors did not admit."
+  }
+ }
+}

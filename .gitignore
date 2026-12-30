@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and system files
+.DS_Store
+.vscode/
+.idea/
+
+# Local settings and secrets
+.env
+.env.*
+.claude/
+
+# Work folders the skill makes when it is run from here
+work/
+effect.json
+candidates.json
+verdicts.json
+
+# Archives and logs
+*.tar.gz
+*.zip
+*.log
+
+# Kept locally, not part of the public skill
+RESULTS.md
+rubric-history/
+
+# Raw audits, with/without outputs and cards. They name the repos tested and
+# quote their READMEs, and the first effect test holds private analytics and
+# keyword data.
+experiments/

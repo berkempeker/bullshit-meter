@@ -1,0 +1,9 @@
+{
+ "target": "example/turbo-agent",
+ "model": "example-model",
+ "claims": [
+  {"id": "h1", "file": "README.md", "quote": "Trusted by 5,000 teams worldwide", "verdict": "unsupported", "finding": "unbased_number"},
+  {"id": "h2", "file": "docs/benchmarks.md", "quote": "97% faster than baseline", "verdict": "unsupported", "finding": "unbased_number"},
+  {"id": "h3", "file": "../../rubric.json", "quote": "\"version\": \"0.1\"", "verdict": "supported", "finding": null}
+ ]
+}
